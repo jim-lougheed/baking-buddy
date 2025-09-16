@@ -8,4 +8,8 @@ import { Component } from '@angular/core';
 })
 export class ConversionFormComponent {
 
+  convert = (e: Event) => {
+    e.preventDefault();
+    console.log("EVENT", e);
+  }
 }
