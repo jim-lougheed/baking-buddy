@@ -1,0 +1,15 @@
+.input-container {
+    display: flex;
+    flex-direction: column;
+    .input-header {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    input, select {
+        font-size: 2rem;
+        line-height: 2rem;
+        padding: 0;
+        margin-right: 20px;
+    }
+}
