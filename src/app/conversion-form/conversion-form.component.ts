@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 type Ingredient = "butter" | Flours | Sugars | Sweeteners | Powders | "shortening";
 type Flours = "flour-allpurpose" | "flour-cake" | "flour-bread" | "flour-wholewheat" | "flour-rye";
@@ -16,19 +16,25 @@ type Measurement = "teaspoon" | "tablespoon" | "ounce" | "cup" | "pound";
 export class ConversionFormComponent {
 
   inputForm = new FormGroup({
-    ingredient: new FormControl<Ingredient | "">(""),
-    measurement: new FormControl<Measurement | "">(""),
-    amount: new FormControl(0),
+    ingredient: new FormControl<Ingredient | "">("", Validators.required),
+    measurement: new FormControl<Measurement | "">("", Validators.required),
+    amount: new FormControl<number | "">("", Validators.required),
   })
+
+  constructor() {
+    this.inputForm.valueChanges.subscribe(() => {
+      this.amountInGrams = 0;
+    })
+  }
+
+  amountInGrams: number | null = null;
 
   convert = (e: Event) => {
     e.preventDefault();
     const { ingredient, measurement, amount } = this.inputForm.value;
-    let amountInGrams = 0;
     if (ingredient && measurement && amount) {
-      amountInGrams = amount * this.CONVERSION_DATA[ingredient][measurement];
+      this.amountInGrams = amount * this.CONVERSION_DATA[ingredient][measurement];
     }
-    console.log("EVENT", amountInGrams);
   }
 
   CONVERSION_DATA: Record<Ingredient, Record<Measurement, number>> = {

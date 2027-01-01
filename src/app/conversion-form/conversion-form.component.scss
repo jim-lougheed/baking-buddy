@@ -13,3 +13,18 @@
         margin-right: 20px;
     }
 }
+
+.button-container {
+    margin: 20px 0;
+    button {
+        font-size: 2rem;
+    }
+}
+
+.result-container {
+    font-size: 2rem;
+    .result-in-grams {
+        font-size: 3rem;
+        font-weight: bold;
+    }
+}
