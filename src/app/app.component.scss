@@ -3,7 +3,7 @@
     src: url("./assets/fonts/sf-compact-rounded.ttf");
 }
 
-.content {
+.header {
 
     h1 {
         font-family: "SF Compact Rounded";
@@ -12,4 +12,9 @@
     .logo {
         width: 250px;
     }
+}
+
+.conversion-container {
+    width: 100%;
+    max-width: 700px;
 }
