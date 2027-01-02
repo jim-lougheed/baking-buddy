@@ -48,8 +48,8 @@
         <button [disabled]="!inputForm.valid" (click)="convert($event)">Convert to grams</button>
     </div>
     <div class="result-container">
-        @if (amountInGrams){
-            <p>{{ inputForm.value.amount }} {{ inputForm.value.measurement }}{{ inputForm.value.amount !== 1 ? "s" : ""}} of {{ inputForm.value.ingredient }} is <br/><span class="result-in-grams">{{ amountInGrams }} grams</span></p>
+        @if (dataService.amountInGrams){
+            <p>{{ inputForm.value.amount }} {{ inputForm.value.measurement }}{{ inputForm.value.amount !== 1 ? "s" : ""}} of {{ inputForm.value.ingredient }} is <br/><span class="result-in-grams">{{ dataService.amountInGrams }} grams</span></p>
         }
     </div>
 </form>

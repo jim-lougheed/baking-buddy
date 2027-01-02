@@ -6,7 +6,32 @@ import { Ingredient, Measurement } from '../conversion-form/conversion-form.comp
 })
 export class DataService {
 
+  private _formValues: { ingredient: Ingredient | "", measurement: Measurement | "", amount: number } = {
+    ingredient: "",
+    measurement: "",
+    amount: 0,
+  }
+
+  private _amountInGrams: number | null = null;
+  
   constructor() { }
+
+  get formValues() {
+    return this._formValues;
+  }
+
+  set formValues(values: { ingredient: Ingredient | "", measurement: Measurement | "", amount: number }) {
+    this._formValues = values;
+  }
+
+  get amountInGrams(): string | null {
+    if (this._amountInGrams) return Intl.NumberFormat("en-CA").format(this._amountInGrams);
+    return null;
+  }
+
+  set amountInGrams(value: number | null) {
+    this._amountInGrams = value;
+  }
 
   public CONVERSION_DATA: Record<Ingredient, Partial<Record<Measurement, number>>> = {
     butter: {

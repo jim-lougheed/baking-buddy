@@ -16,25 +16,29 @@ export type Measurement = "teaspoon" | "tablespoon" | "fluid-ounce" | "cup";
 })
 export class ConversionFormComponent {
 
+  constructor(private dataService: DataService) {
+    this.dataService = dataService;
+    if (this.dataService.formValues) {
+      this.inputForm.get("ingredient")?.setValue(this.dataService.formValues.ingredient);
+      this.inputForm.get("measurement")?.setValue(this.dataService.formValues.measurement);
+      this.inputForm.get("amount")?.setValue(this.dataService.formValues.amount);
+    }
+    this.inputForm.valueChanges.subscribe(() => {
+      this.dataService.amountInGrams = null;
+    })
+  }
+
   inputForm = new FormGroup({
     ingredient: new FormControl<Ingredient | "">("", Validators.required),
     measurement: new FormControl<Measurement | "">("", Validators.required),
     amount: new FormControl<number | "">("", Validators.required),
   })
 
-  constructor(private dataService: DataService) {
-    this.inputForm.valueChanges.subscribe(() => {
-      this.amountInGrams = 0;
-    })
-  }
-
-  amountInGrams: number | null = null;
-
   convert = (e: Event) => {
     e.preventDefault();
     const { ingredient, measurement, amount } = this.inputForm.value;
     if (ingredient && measurement && amount && this.dataService.CONVERSION_DATA[ingredient][measurement]) {
-      this.amountInGrams = amount * this.dataService.CONVERSION_DATA[ingredient][measurement];
+      this.dataService.amountInGrams = amount * this.dataService.CONVERSION_DATA[ingredient][measurement];
     }
   }
 }
