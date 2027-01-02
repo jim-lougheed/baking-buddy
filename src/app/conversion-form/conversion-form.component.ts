@@ -4,7 +4,7 @@ import { DataService } from '../services/data.service';
 
 export type Ingredient = "butter" | Flours | Sugars | Sweeteners | Powders | "shortening";
 export type Flours = "flour-allpurpose" | "flour-cake" | "flour-bread" | "flour-wholewheat" | "flour-rye";
-export type Sugars = "sugar-granulated" | "sugar-lightbrown" | "sugar-darkbrown" | "sugar-superfine" | "sugar-icing" | "sugar-caster";
+export type Sugars = "sugar-granulated" | "sugar-lightbrown" | "sugar-darkbrown" | "sugar-superfine" | "sugar-icing";
 export type Sweeteners = "honey" | "molasses" | "corn-syrup";
 export type Powders = "baking-powder" | "baking-soda" | "cocoa-powder";
 export type Measurement = "teaspoon" | "tablespoon" | "fluid-ounce" | "cup";
@@ -33,7 +33,7 @@ export class ConversionFormComponent {
   convert = (e: Event) => {
     e.preventDefault();
     const { ingredient, measurement, amount } = this.inputForm.value;
-    if (ingredient && measurement && amount) {
+    if (ingredient && measurement && amount && this.dataService.CONVERSION_DATA[ingredient][measurement]) {
       this.amountInGrams = amount * this.dataService.CONVERSION_DATA[ingredient][measurement];
     }
   }
